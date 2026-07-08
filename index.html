@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PixelPort | Vishali</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===============================
+   PIXELPORT 2.0 - PART 1
+   PREMIUM FOUNDATION CSS
+================================ */
+
+:root{
+    --primary:#ff7eb3;
+    --secondary:#7c3aed;
+
+    --bg-color:#0f0c29;
+    --bg-color-two:#302b63;
+    --bg-color-three:#24243e;
+
+    --text-color:#ffffff;
+    --paragraph-color:#e6e6e6;
+
+    --card-bg:rgba(255,255,255,0.08);
+    --border-color:rgba(255,255,255,0.15);
+
+    --shadow:0 10px 30px rgba(0,0,0,0.3);
+    --transition:0.4s ease;
+}
+
+.light-mode{
+    --bg-color:#f5f7fa;
+    --bg-color-two:#ffffff;
+    --bg-color-three:#e8ecf3;
+
+    --text-color:#222222;
+    --paragraph-color:#555555;
+
+    --card-bg:rgba(255,255,255,0.9);
+    --border-color:rgba(0,0,0,0.1);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:linear-gradient(135deg,var(--bg-color),var(--bg-color-two),var(--bg-color-three));
+    color:var(--text-color);
+    overflow-x:hidden;
+    transition:var(--transition);
+}
+
+#particles-bg{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:-2;
+}
+
+header{
+    position:fixed;
+    top:0;
+    width:100%;
+    z-index:1000;
+    background:rgba(0,0,0,0.35);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid var(--border-color);
+}
+
+nav{
+    width:90%;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 0;
+}
+
+.logo{
+    font-size:32px;
+    font-weight:700;
+    color:var(--primary);
+}
+
+#menu-toggle{
+    display:none;
+    font-size:28px;
+    cursor:pointer;
+    color:var(--text-color);
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:var(--text-color);
+    font-weight:500;
+    transition:var(--transition);
+}
+
+nav ul li a:hover{
+    color:var(--primary);
+}
+
+.btn{
+    display:inline-block;
+    padding:14px 35px;
+    border-radius:50px;
+    background:linear-gradient(90deg,var(--primary),var(--secondary));
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+    transition:var(--transition);
+    box-shadow:var(--shadow);
+    border:none;
+    cursor:pointer;
+}
+
+.btn:hover{
+    transform:translateY(-6px);
+    box-shadow:0 0 25px rgba(255,126,179,0.5);
+}
+
+.card{
+    background:var(--card-bg);
+    border:1px solid var(--border-color);
+    backdrop-filter:blur(15px);
+    border-radius:20px;
+    padding:25px;
+    transition:var(--transition);
+    box-shadow:var(--shadow);
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+h1,h2,h3{
+    color:var(--text-color);
+}
+
+p{
+    color:var(--paragraph-color);
+    line-height:1.8;
+}
+
+/* ===============================
+   PIXELPORT 2.0 - PART 2
+   ADVANCED CSS3 LAYOUT
+================================ */
+
+section{
+    padding:100px 10%;
+}
+
+h2{
+    text-align:center;
+    font-size:42px;
+    margin-bottom:40px;
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding-top:120px;
+}
+
+.hero-content{
+    max-width:900px;
+}
+
+.hero h1{
+    font-size:60px;
+    margin-bottom:20px;
+}
+
+.hero h1 span{
+    color:var(--primary);
+}
+
+#typing{
+    font-size:25px;
+    color:var(--primary);
+    min-height:40px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:18px;
+    margin-bottom:20px;
+}
+
+.grid-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.skills-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:25px;
+    text-align:center;
+}
+
+.projects-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+}
+
+.flex-container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:25px;
+    flex-wrap:wrap;
+}
+
+.skill-card{
+    padding:25px;
+    border-radius:20px;
+    background:var(--card-bg);
+    border:1px solid var(--border-color);
+    transition:var(--transition);
+}
+
+.skill-card:hover{
+    transform:scale(1.05);
+    background:rgba(255,126,179,0.2);
+}
+
+.project-card{
+    position:relative;
+    overflow:hidden;
+}
+
+.project-card h3{
+    color:var(--primary);
+    margin-bottom:15px;
+}
+
+.project-card p{
+    font-size:15px;
+}
+
+.project-card:hover{
+    transform:translateY(-15px);
+}
+
+.timeline{
+    position:relative;
+    max-width:900px;
+    margin:auto;
+}
+
+.timeline-item{
+    background:var(--card-bg);
+    padding:25px;
+    margin:25px 0;
+    border-radius:20px;
+    border-left:5px solid var(--primary);
+    transition:var(--transition);
+}
+
+.timeline-item:hover{
+    transform:translateX(10px);
+}
+
+.contact-box{
+    max-width:700px;
+    margin:auto;
+}
+
+.contact-box input,
+.contact-box textarea{
+    width:100%;
+    padding:15px;
+    margin:12px 0;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    background:white;
+    color:#222;
+    font-family:'Poppins',sans-serif;
+}
+
+footer{
+    text-align:center;
+    padding:35px;
+    background:rgba(0,0,0,0.35);
+    margin-top:60px;
+}
+
+/* ===============================
+   RESPONSIVE DESIGN
+================================ */
+
+@media(max-width:900px){
+    .hero h1{ font-size:45px; }
+    section{ padding:80px 6%; }
+}
+
+@media(max-width:600px){
+
+    nav ul{
+        display:none;
+        position:absolute;
+        top:75px;
+        right:5%;
+        flex-direction:column;
+        background:#241b42;
+        padding:20px;
+        border-radius:15px;
+        gap:15px;
+    }
+
+    nav ul.show{
+        display:flex;
+    }
+
+    #menu-toggle{
+        display:block;
+    }
+
+    .hero h1{ font-size:35px; }
+    #typing{ font-size:20px; }
+
+    .grid-container,
+    .projects-grid,
+    .skills-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+/* ===============================
+   PIXELPORT 2.0 - PART 3
+   FINAL ANIMATIONS & POLISH
+================================ */
+
+.loader{
+    width:60px;
+    height:60px;
+    border:6px solid rgba(255,255,255,0.2);
+    border-top:6px solid var(--primary);
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+    margin:60px auto;
+}
+
+@keyframes spin{
+    from{ transform:rotate(0deg); }
+    to{ transform:rotate(360deg); }
+}
+
+.reveal{
+    opacity:0;
+    transform:translateY(50px);
+    transition:1s ease;
+}
+
+.reveal.active{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.float{
+    animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-15px); }
+}
+
+#topBtn{
+    position:fixed;
+    bottom:30px;
+    right:30px;
+    width:45px;
+    height:45px;
+    border:none;
+    border-radius:50%;
+    background:linear-gradient(90deg,var(--primary),var(--secondary));
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+    display:none;
+    transition:.4s;
+    z-index:999;
+}
+
+#topBtn:hover{
+    transform:scale(1.1);
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="particles-bg"></canvas>
+
+<header>
+<nav>
+
+<div class="logo">PixelPort</div>
+
+<div id="menu-toggle" onclick="toggleMenu()">☰</div>
+
+<ul id="menu">
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#education">Education</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+<button onclick="toggleMode()" style="padding:8px 15px;border:none;border-radius:20px;background:var(--primary);color:white;cursor:pointer;">
+🌙
+</button>
+
+</nav>
+</header>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="home">
+<div class="hero-content reveal">
+
+<h1>Hello, I'm <span>Vishali</span></h1>
+
+<h3 id="typing"></h3>
+
+<p>
+A passionate <b>Frontend Web Developer</b> and <b>B.Sc Artificial Intelligence</b> student with a strong interest in creating modern, responsive, and user-friendly websites. I enjoy transforming creative ideas into interactive digital experiences while continuously improving my skills in web development and programming.
+</p>
+
+<p>
+My goal is to become a professional Full-Stack Developer and contribute to innovative software solutions by combining creativity, problem-solving, and modern technologies.
+</p>
+
+<a href="#projects" class="btn float">Explore My Projects</a>
+
+</div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+
+<section id="about">
+
+<h2>About Me</h2>
+
+<div class="card reveal">
+
+<h3>👋 Hello, I'm Vishali</h3>
+
+<p style="margin-top:20px;">
+I am a dedicated <strong>B.Sc Artificial Intelligence</strong> student with a passion for web development, programming, and emerging technologies. I enjoy designing responsive websites that provide an engaging and user-friendly experience.
+</p>
+
+<p style="margin-top:18px;">
+I constantly improve my technical skills by building projects, learning modern frameworks, and solving real-world programming challenges. My goal is to become a skilled Full Stack Developer and AI Engineer who creates impactful digital solutions.
+</p>
+
+<br>
+
+<div class="grid-container">
+<div class="card">💻 Web Developer</div>
+<div class="card">🎨 Creative Designer</div>
+<div class="card">⚡ Fast Learner</div>
+<div class="card">🧠 Problem Solver</div>
+<div class="card">🤝 Team Player</div>
+<div class="card">🚀 Continuous Learner</div>
+</div>
+
+</div>
+</section>
+
+<!-- ================= EDUCATION ================= -->
+
+<section id="education">
+
+<h2>Education</h2>
+
+<div class="timeline">
+
+<div class="timeline-item reveal">
+<h3>🎓 Bachelor of Science in Artificial Intelligence (B.Sc AI)</h3>
+<h4 style="margin-top:10px;color:var(--primary);">Your College Name</h4>
+<p style="margin-top:15px;">
+Currently pursuing a Bachelor's degree in Artificial Intelligence with a strong foundation in programming, web technologies, machine learning, database management, and software development.
+</p>
+</div>
+
+<div class="timeline-item reveal">
+<h3>📚 Core Subjects</h3>
+<div class="grid-container" style="margin-top:20px;">
+<div class="card">🤖 Artificial Intelligence</div>
+<div class="card">🐍 Python Programming</div>
+<div class="card">🌐 Web Development</div>
+<div class="card">🗄 Database Management</div>
+<div class="card">📊 Data Science</div>
+<div class="card">🧠 Machine Learning</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+
+<section id="skills">
+
+<h2>Skills</h2>
+
+<p style="text-align:center;max-width:900px;margin:auto;margin-bottom:40px;">
+I enjoy learning modern technologies and continuously improving my development skills by building projects and exploring innovative ideas. My technical knowledge includes frontend development, programming, and AI fundamentals.
+</p>
+
+<div class="skills-grid">
+<div class="skill-card reveal">🌐 HTML5</div>
+<div class="skill-card reveal">🎨 CSS3</div>
+<div class="skill-card reveal">⚡ JavaScript</div>
+<div class="skill-card reveal">🐍 Python</div>
+<div class="skill-card reveal">💻 C Programming</div>
+<div class="skill-card reveal">🤖 AI Basics</div>
+<div class="skill-card reveal">🗄 SQL</div>
+<div class="skill-card reveal">📱 Responsive Design</div>
+</div>
+
+</section>
+
+<!-- ================= ACHIEVEMENTS ================= -->
+
+<section id="achievements">
+
+<h2>Highlights</h2>
+
+<div class="grid-container">
+
+<div class="card reveal">
+<h3>🚀 Fast Learner</h3>
+<p>Quickly adapts to new technologies and enjoys learning modern web development concepts.</p>
+</div>
+
+<div class="card reveal">
+<h3>💡 Creative Thinking</h3>
+<p>Passionate about designing attractive and user-friendly interfaces with smooth animations.</p>
+</div>
+
+<div class="card reveal">
+<h3>🎯 Goal Oriented</h3>
+<p>Focused on becoming a skilled Full Stack Developer and Artificial Intelligence Engineer.</p>
+</div>
+
+</div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+
+<section id="projects">
+
+<h2>Projects</h2>
+
+<div class="projects-grid">
+
+<div class="card project-card reveal">
+<h3>🌦 Weather App</h3>
+<p>A responsive weather application that displays real-time weather updates including temperature, humidity, wind speed, and weather conditions using an external weather API. Designed with a clean interface and mobile-friendly layout.</p>
+</div>
+
+<div class="card project-card reveal">
+<h3>🎮 Tic Tac Toe Game</h3>
+<p>A Python-based Tic Tac Toe game featuring turn-based gameplay, automatic winner detection, and clean game logic. This project strengthened my programming and problem-solving skills.</p>
+</div>
+
+<div class="card project-card reveal">
+<h3>💼 PixelPort Portfolio</h3>
+<p>A modern personal portfolio website created using HTML, CSS, and JavaScript. It showcases my education, technical skills, projects, and contact information with responsive design, animations, and an attractive user interface.</p>
+</div>
+
+<div class="card project-card reveal">
+<h3>📝 To-Do List</h3>
+<p>A task management application that allows users to add, edit, complete, and delete daily tasks. Designed to improve productivity with a simple and responsive interface.</p>
+</div>
+
+<div class="card project-card reveal">
+<h3>🧮 Calculator</h3>
+<p>A fully functional calculator built with HTML, CSS, and JavaScript that performs basic arithmetic operations while providing a clean and interactive user experience.</p>
+</div>
+
+<div class="card project-card reveal">
+<h3>📸 Image Gallery</h3>
+<p>A responsive image gallery with hover animations and organized layouts that demonstrates modern CSS styling and responsive web design techniques.</p>
+</div>
+
+</div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+
+<section id="contact">
+
+<h2>Contact Me</h2>
+
+<p style="text-align:center;max-width:800px;margin:auto;margin-bottom:40px;">
+Thank you for visiting my portfolio. I'm always excited to connect with people, learn new things, and collaborate on interesting projects. If you have an opportunity, suggestion, or simply want to say hello, feel free to send me a message below.
+</p>
+
+<div class="card contact-box reveal">
+
+<form id="contactForm">
+
+<input type="text" placeholder="Your Name" required>
+<input type="email" placeholder="Your Email" required>
+<textarea rows="6" placeholder="Write your message..."></textarea>
+
+<button class="btn" type="submit">📩 Send Message</button>
+
+</form>
+
+</div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+<h3 style="color:var(--primary);">PixelPort</h3>
+<p style="margin:15px 0;">Designed & Developed by <strong>Vishali</strong></p>
+<p>© 2026 All Rights Reserved.</p>
+</footer>
+
+<!-- BACK TO TOP -->
+<button id="topBtn" onclick="scrollToTop()">⬆</button>
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+// Mobile Menu
+function toggleMenu(){
+    document.getElementById("menu").classList.toggle("show");
+}
+
+// Typing Effect
+const words=[
+    "Frontend Developer",
+    "B.Sc AI Student",
+    "Creative Web Designer",
+    "Problem Solver",
+    "Tech Enthusiast"
+];
+
+let i=0;
+let j=0;
+let current="";
+let isDeleting=false;
+
+function type(){
+    current=words[i];
+
+    if(!isDeleting){
+        document.getElementById("typing").textContent=current.substring(0,j++);
+        if(j>current.length){
+            isDeleting=true;
+            setTimeout(type,1000);
+            return;
+        }
+    }else{
+        document.getElementById("typing").textContent=current.substring(0,j--);
+        if(j==0){
+            isDeleting=false;
+            i=(i+1)%words.length;
+        }
+    }
+
+    setTimeout(type,isDeleting?60:120);
+}
+
+type();
+
+// Dark / Light Mode
+function toggleMode(){
+    document.body.classList.toggle("light-mode");
+}
+
+// Contact Form
+document.getElementById("contactForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    alert("✅ Thank you! Your message has been received successfully.");
+    this.reset();
+});
+
+// Scroll Reveal Animation
+const revealEls = document.querySelectorAll(".reveal");
+
+const revealObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.classList.add("active");
+        }
+    });
+},{ threshold:0.15 });
+
+revealEls.forEach(el=> revealObserver.observe(el));
+
+// Back To Top Button
+const topBtn = document.getElementById("topBtn");
+
+window.addEventListener("scroll", ()=>{
+    if(window.scrollY > 400){
+        topBtn.style.display = "block";
+    }else{
+        topBtn.style.display = "none";
+    }
+});
+
+function scrollToTop(){
+    window.scrollTo({ top:0, behavior:"smooth" });
+}
+
+// Floating Particles Background
+const canvas=document.getElementById("particles-bg");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+
+for(let i=0;i<80;i++){
+    particles.push({
+        x:Math.random()*canvas.width,
+        y:Math.random()*canvas.height,
+        r:Math.random()*3+1,
+        dx:(Math.random()-0.5),
+        dy:(Math.random()-0.5)
+    });
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach(p=>{
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle="rgba(255,126,179,.7)";
+        ctx.fill();
+
+        p.x+=p.dx;
+        p.y+=p.dy;
+
+        if(p.x<0||p.x>canvas.width) p.dx*=-1;
+        if(p.y<0||p.y>canvas.height) p.dy*=-1;
+    });
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+
+window.onresize=function(){
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+}
+
+</script>
+
+</body>
+</html>
+
+
+
